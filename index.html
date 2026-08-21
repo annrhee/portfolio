@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ann Rhee — Marketing &amp; Brand</title>
-  <meta name="description" content="Ann Rhee — marketing and brand strategy. Portfolio coming soon." />
+  <title>Ann Rhee — Integrated Marketer &amp; Brand Strategist</title>
+  <meta name="description" content="Ann Rhee — integrated marketer and brand strategist. Marketing that moves people and numbers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,300..500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ivory: #f2ede3;
-      --ink: #17130d;
-      --ink-soft: #4a4239;
-      --vermilion: #e0451f;
-      --line: rgba(23, 19, 13, 0.14);
+      --black: #0a0a0a;
+      --white: #f4f0e8;
+      --muted: #8b857d;
+      --terracotta: #cc9670;
+      --line: rgba(244, 240, 232, 0.12);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,203 +22,193 @@
     html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 
     body {
-      min-height: 100vh;
-      min-height: 100svh;
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: "Archivo", sans-serif;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: var(--black);
+      color: var(--white);
+      font-family: "Space Mono", monospace;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
       position: relative;
     }
 
-    /* subtle film grain */
-    body::after {
+    /* faint vignette for depth */
+    body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 100;
-      opacity: 0.5;
-      mix-blend-mode: multiply;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+      background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,0.55) 100%);
+      z-index: 1;
     }
 
     .frame {
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: clamp(1.4rem, 4vw, 3rem);
+      padding: clamp(1.4rem, 3.2vw, 2.6rem) clamp(1.4rem, 4vw, 3.4rem);
       position: relative;
+      z-index: 2;
+      min-height: 0;
     }
 
-    /* top bar */
+    /* ---------- top nav ---------- */
     header {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      font-weight: 500;
-      color: var(--ink-soft);
-      padding-bottom: clamp(1.4rem, 4vw, 3rem);
+      padding-bottom: clamp(1.2rem, 3vw, 2rem);
       border-bottom: 1px solid var(--line);
       opacity: 0;
-      animation: rise 0.9s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    }
-    header .dot {
-      display: inline-block;
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--vermilion);
-      margin-right: 0.5em;
-      vertical-align: middle;
-      animation: pulse 2.4s ease-in-out infinite;
+      animation: fade 0.8s 0.1s ease forwards;
     }
 
-    /* hero */
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.18em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.4rem, 3vw, 3rem);
+    }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.25s ease, color 0.25s ease;
+    }
+    nav a:hover { opacity: 1; color: var(--terracotta); }
+    nav .nav-links { display: flex; gap: clamp(1.4rem, 2.6vw, 2.6rem); }
+
+    .btn {
+      font-family: "Space Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--black) !important;
+      background: var(--terracotta);
+      padding: 0.85em 1.5em;
+      text-decoration: none;
+      opacity: 1 !important;
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.3s ease;
+    }
+    .btn:hover {
+      background: #dba97f;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(204, 150, 112, 0.28);
+    }
+
+    /* ---------- hero ---------- */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(2rem, 8vh, 6rem) 0;
+      min-height: 0;
     }
 
     .kicker {
-      font-size: clamp(0.75rem, 1.6vw, 0.9rem);
-      letter-spacing: 0.32em;
+      font-size: clamp(0.66rem, 1.4vw, 0.84rem);
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--vermilion);
-      font-weight: 600;
-      margin-bottom: clamp(1rem, 3vw, 1.8rem);
+      color: var(--terracotta);
+      margin-bottom: clamp(1.2rem, 3.5vh, 2.4rem);
       opacity: 0;
-      animation: rise 0.9s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      animation: fade 0.9s 0.3s ease forwards;
     }
+    .kicker .sep { opacity: 0.5; margin: 0 0.5em; }
 
     h1 {
       font-family: "Fraunces", serif;
       font-optical-sizing: auto;
-      font-weight: 400;
-      font-size: clamp(3.6rem, 15vw, 13rem);
-      line-height: 0.86;
-      letter-spacing: -0.02em;
-      margin-bottom: clamp(1.6rem, 5vw, 3rem);
+      font-weight: 600;
+      font-size: clamp(2.8rem, 8.6vw, 8rem);
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+      margin-bottom: clamp(1.8rem, 5vh, 3.2rem);
     }
-    h1 .word {
-      display: block;
-      overflow: hidden;
+    h1 .line { display: block; overflow: hidden; }
+    h1 .line > span {
+      display: inline-block;
+      transform: translateY(105%);
+      animation: rise 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-    h1 .word > span {
-      display: block;
-      transform: translateY(110%);
-      animation: reveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    h1 .word:nth-child(1) > span { animation-delay: 0.35s; }
-    h1 .word:nth-child(2) > span { animation-delay: 0.47s; }
-    h1 .word em {
+    h1 .line:nth-child(1) > span { animation-delay: 0.4s; }
+    h1 .line:nth-child(2) > span { animation-delay: 0.5s; }
+    h1 .line:nth-child(3) > span { animation-delay: 0.6s; }
+    h1 em {
       font-style: italic;
-      font-weight: 300;
-      color: var(--vermilion);
+      font-weight: 400;
+      color: var(--muted);
     }
 
-    .lead {
-      max-width: 34ch;
-      font-size: clamp(1.05rem, 2.4vw, 1.5rem);
-      line-height: 1.45;
-      color: var(--ink-soft);
-      font-weight: 400;
-      opacity: 0;
-      animation: rise 1s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    }
-    .lead strong { color: var(--ink); font-weight: 600; }
-
-    /* footer */
-    footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      padding-top: clamp(1.4rem, 4vw, 2.4rem);
-      border-top: 1px solid var(--line);
-      opacity: 0;
-      animation: rise 1s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-    }
-    .contact {
-      font-family: "Fraunces", serif;
-      font-size: clamp(1.3rem, 4vw, 2.1rem);
-      font-weight: 400;
-      color: var(--ink);
+    .work {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      align-self: flex-start;
+      color: var(--white);
       text-decoration: none;
-      position: relative;
-      transition: color 0.3s ease;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fade 0.9s 0.85s ease forwards;
     }
-    .contact::after {
+    .work .arrow { transition: transform 0.3s ease; display: inline-block; }
+    .work:hover { color: var(--terracotta); }
+    .work:hover .arrow { transform: translate(3px, -3px); }
+    .work::after {
       content: "";
       position: absolute;
-      left: 0; bottom: -0.12em;
-      width: 100%; height: 2px;
-      background: var(--vermilion);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .contact:hover { color: var(--vermilion); }
-    .contact:hover::after { transform: scaleX(1); }
-    .contact .arrow { font-family: "Archivo", sans-serif; display: inline-block; transition: transform 0.3s ease; }
-    .contact:hover .arrow { transform: translate(3px, -3px); }
-
-    .meta {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      font-weight: 500;
-      text-align: right;
-      line-height: 1.8;
     }
 
-    @keyframes reveal { to { transform: translateY(0); } }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 720px) {
+      nav .nav-links { display: none; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      h1 .word > span { transform: none; }
-      header, .kicker, .lead, footer { opacity: 1; }
+      h1 .line > span { transform: none; }
+      header, .kicker, .work { opacity: 1; }
     }
   </style>
 </head>
 <body>
   <div class="frame">
     <header>
-      <span><span class="dot"></span>Ann Rhee</span>
-      <span>Est. 2026</span>
+      <span class="logo">A.R.</span>
+      <nav>
+        <span class="nav-links">
+          <a href="#">About</a>
+          <a href="#">Work</a>
+          <a href="mailto:hello@annrhee.marketing">Contact</a>
+        </span>
+        <a class="btn" href="mailto:hello@annrhee.marketing">Get in touch</a>
+      </nav>
     </header>
 
     <main>
-      <p class="kicker">Marketing &amp; Brand Strategy</p>
-      <h1>
-        <span class="word"><span>Ann</span></span>
-        <span class="word"><span><em>Rhee</em></span></span>
-      </h1>
-      <p class="lead">
-        A portfolio of <strong>brand, story, and strategy</strong> is on the way.
-        Currently putting the finishing touches on the work.
+      <p class="kicker">
+        Integrated Marketer <span class="sep">·</span> Brand Strategist <span class="sep">·</span> New York
       </p>
+      <h1>
+        <span class="line"><span>Marketing that</span></span>
+        <span class="line"><span><em>moves people</em></span></span>
+        <span class="line"><span>and numbers.</span></span>
+      </h1>
+      <a class="work" href="#">Selected Work <span class="arrow">↗</span></a>
     </main>
-
-    <footer>
-      <a class="contact" href="mailto:hello@annrhee.marketing">
-        Get in touch <span class="arrow">↗</span>
-      </a>
-      <div class="meta">
-        Portfolio<br />Coming Soon
-      </div>
-    </footer>
   </div>
 </body>
 </html>
